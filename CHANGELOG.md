@@ -4,6 +4,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### `fix/menu-celular`
+
+- Mantém os itens do menu em uma só linha no celular.
+
 ### `chore/testes-ci`
 
 - Adiciona testes de carrinho, busca, validações e do pedido completo.
