@@ -1,0 +1,98 @@
+.notice {
+  max-width: 60ch;
+  margin-top: 1rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+  align-items: start;
+  margin-top: 2rem;
+}
+
+.layout fieldset {
+  min-width: 0;
+  margin-bottom: 2.5rem;
+  border: 0;
+}
+
+.layout legend {
+  margin-bottom: 1rem;
+  padding: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 1.1rem 1.5rem;
+  align-items: start;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.field [aria-invalid='true'] {
+  border: 2px solid var(--danger);
+}
+
+.error {
+  margin-top: 0.35rem;
+  color: var(--danger);
+  font-size: 0.95rem;
+}
+
+.payment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+}
+
+.payment label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+}
+
+.payment input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--cable);
+}
+
+.summary {
+  padding: 1.5rem;
+  background: var(--mist);
+}
+
+.summary ul {
+  margin-bottom: 0.75rem;
+  list-style: none;
+}
+
+.summary button {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+@media (max-width: 56rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

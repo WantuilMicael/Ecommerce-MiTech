@@ -1,4 +1,5 @@
-import { Link, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
+import { useCart } from '../cart/CartContext'
 import { PageMeta } from '../components/PageMeta'
 import { ProductGallery } from '../components/ProductGallery'
 import { findProduct } from '../data/products'
@@ -8,6 +9,8 @@ import styles from './ProductPage.module.css'
 
 export function ProductPage() {
   const { slug } = useParams()
+  const { dispatch } = useCart()
+  const navigate = useNavigate()
   const product = findProduct(slug)
   if (!product) return <NotFoundPage />
 
@@ -27,6 +30,16 @@ export function ProductPage() {
             {product.billing === 'once' && <span> à vista</span>}
           </p>
           <p className={styles.note}>{product.paymentNote}</p>
+          <button
+            type="button"
+            className={`button ${styles.add}`}
+            onClick={() => {
+              dispatch({ type: 'add', slug: product.slug })
+              void navigate('/carrinho')
+            }}
+          >
+            Adicionar ao carrinho
+          </button>
           <h2 className={styles.specsTitle}>{product.specsTitle}</h2>
           <ul className={styles.specs}>
             {product.specs.map((spec) => (

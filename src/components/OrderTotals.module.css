@@ -1,0 +1,13 @@
+.totals div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-block: 0.5rem;
+}
+
+.totals dd {
+  font-size: 1.35rem;
+  font-weight: 700;
+}

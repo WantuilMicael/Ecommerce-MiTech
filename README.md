@@ -34,6 +34,8 @@ docker/            configuração do nginx
 docs/decisoes/     decisões técnicas
 public/imagens/    fotos dos produtos
 src/
+  cart/            regras e estado do carrinho
+  checkout/        validação e criação do pedido simulado
   components/      partes reutilizáveis da interface
   data/            produtos e categorias
   pages/           uma página por rota
