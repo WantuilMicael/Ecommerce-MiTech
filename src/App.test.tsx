@@ -112,3 +112,14 @@ it('não abre orçamento para item com preço', async () => {
   renderAt('/orcamento/notebook-xps-13')
   expect(await heading('Página não encontrada')).toBeVisible()
 })
+
+it('apresenta missão, valores e contato fictício na página Sobre', async () => {
+  renderAt('/sobre')
+  await heading('Sobre a MiTech')
+  expect(screen.getByRole('region', { name: 'Nossa missão' })).toBeVisible()
+  const values = within(screen.getByRole('region', { name: 'Nossos valores' }))
+  expect(values.getAllByRole('listitem')).toHaveLength(4)
+  const contact = within(screen.getByRole('region', { name: 'Contato' }))
+  expect(contact.getByText('(22) 0000-0000')).toBeVisible()
+  expect(contact.getByText('contato@mitech.example')).toBeVisible()
+})

@@ -1,27 +1,99 @@
-.lead {
-  max-width: 42ch;
-  margin-block: 1.25rem 3rem;
+.intro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 2rem clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.intro img {
+  width: 100%;
+  height: auto;
+}
+
+.story p {
+  max-width: 58ch;
+  margin-top: 1rem;
+}
+
+.story .lead {
+  margin-block: 1.25rem 1.5rem;
   font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+.mission {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  background: var(--cable);
+  color: var(--paper);
+}
+
+.mission h2 {
+  font-size: 1.2rem;
+}
+
+.mission p {
+  max-width: 26ch;
+  margin-top: 0.75rem;
+  font-size: clamp(1.7rem, 1.2rem + 2.2vw, 2.9rem);
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.valuesIntro {
+  max-width: 55ch;
+  margin-top: 0.75rem;
+}
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 2.5rem 2rem;
+  margin-top: 2.5rem;
+  list-style: none;
+}
+
+/* Par de fios: um listrado de branco e um liso, como no cabo da página inicial. */
+.values li::before {
+  display: block;
+  height: 26px;
+  margin-bottom: 1.1rem;
+  background:
+    repeating-linear-gradient(90deg, var(--wire) 0 14px, transparent 14px 32px) top / 100%
+      9px no-repeat,
+    linear-gradient(var(--mist), var(--mist)) top / 100% 9px no-repeat,
+    linear-gradient(var(--wire), var(--wire)) bottom / 100% 9px no-repeat;
+  content: '';
+}
+
+.values p {
+  margin-top: 0.5rem;
 }
 
 .contact {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.6rem 2rem;
-  margin-top: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 2rem clamp(2rem, 6vw, 5rem);
+  align-items: start;
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.contact p {
+  max-width: 40ch;
+  margin-block: 0.75rem 1.5rem;
+}
+
+.contact dl > div {
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact dl > div:first-child {
+  padding-top: 0;
 }
 
 .contact dt {
   font-weight: 650;
-}
-
-@media (max-width: 32rem) {
-  .contact {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .contact dd {
-    margin-bottom: 1rem;
-  }
 }

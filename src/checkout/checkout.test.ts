@@ -18,7 +18,7 @@ it('valida os dígitos verificadores do CPF', () => {
 it('formata CPF, CEP e telefone, preservando o zero inicial', () => {
   expect(maskCpf('01234567890')).toBe('012.345.678-90')
   expect(maskCep('01001000')).toBe('01001-000')
-  expect(maskPhone('2235442111')).toBe('(22) 3544-2111')
+  expect(maskPhone('2200000000')).toBe('(22) 0000-0000')
   expect(maskPhone('22999998888')).toBe('(22) 99999-8888')
 })
 

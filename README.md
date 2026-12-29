@@ -38,7 +38,7 @@ src/
   cart/            regras e estado do carrinho
   checkout/        validação e criação do pedido simulado
   components/      partes reutilizáveis da interface
-  data/            produtos e categorias
+  data/            produtos, categorias e textos da empresa
   quote/           validação do pedido de orçamento
   pages/           uma página por rota
   styles/          variáveis de tema e estilos globais
