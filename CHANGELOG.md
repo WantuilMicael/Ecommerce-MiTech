@@ -4,6 +4,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### `feature/icone-carrinho`
+
+- Troca a palavra "Carrinho" do menu por um ícone com a quantidade de itens.
+
 ### `feature/pagina-sobre`
 
 - Reescreve a página Sobre, com história, missão e quatro valores.
