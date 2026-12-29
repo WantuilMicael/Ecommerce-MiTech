@@ -1,4 +1,5 @@
-import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { useEffect, useRef } from 'react'
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import { AuthDialog } from '../auth/AuthDialog'
 import { useCart } from '../cart/CartContext'
@@ -8,6 +9,17 @@ import styles from './Layout.module.css'
 export function Layout() {
   const { itemCount } = useCart()
   const { customer, isDialogOpen, openDialog } = useAuth()
+  const { pathname } = useLocation()
+  const previousPath = useRef(pathname)
+  const mainRef = useRef<HTMLElement>(null)
+
+  // Sem recarregar a página, o foco ficaria perdido ao seguir um link.
+  useEffect(() => {
+    if (previousPath.current === pathname) return
+    previousPath.current = pathname
+    mainRef.current?.focus({ preventScroll: true })
+  }, [pathname])
+
   return (
     <div className={styles.shell}>
       <a className={styles.skip} href="#conteudo">
@@ -49,7 +61,7 @@ export function Layout() {
           </nav>
         </div>
       </header>
-      <main id="conteudo" tabIndex={-1} className={styles.main}>
+      <main ref={mainRef} id="conteudo" tabIndex={-1} className={styles.main}>
         <Outlet />
       </main>
       <footer className={styles.footer}>

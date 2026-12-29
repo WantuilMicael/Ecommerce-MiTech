@@ -12,6 +12,19 @@ export function HomePage() {
   const category = params.get('categoria') ?? ''
   const results = filterProducts(products, { query, category })
 
+  const groups = [
+    {
+      title: 'Produtos',
+      className: styles.grid,
+      items: results.filter(({ category }) => category !== 'servicos'),
+    },
+    {
+      title: 'Serviços',
+      className: styles.services,
+      items: results.filter(({ category }) => category === 'servicos'),
+    },
+  ].filter(({ items }) => items.length > 0)
+
   function updateFilter(name: 'busca' | 'categoria', value: string) {
     setParams(
       (previous) => {
@@ -34,22 +47,23 @@ export function HomePage() {
         <div className={`container ${styles.heroText}`}>
           <h1>Sua empresa conectada, do cabo ao notebook</h1>
           <p>
-            Equipamentos escolhidos para o trabalho e um técnico para deixar tudo
+            Equipamentos escolhidos para o trabalho e uma equipe para deixar tudo
             funcionando.
           </p>
         </div>
         <NetworkCable />
       </section>
 
-      <section className="container page" aria-labelledby="titulo-produtos">
-        <h2 id="titulo-produtos">Produtos e serviços</h2>
+      <div className={`container ${styles.catalog}`}>
         <div className={styles.filters}>
           <div className={styles.search}>
-            <label htmlFor="busca">Buscar</label>
+            <label htmlFor="busca" className="visually-hidden">
+              Buscar
+            </label>
             <input
               id="busca"
               type="search"
-              placeholder="Ex.: Wi-Fi 6"
+              placeholder="Buscar produto ou serviço"
               value={query}
               onChange={(event) => updateFilter('busca', event.target.value)}
             />
@@ -72,14 +86,19 @@ export function HomePage() {
             ? '1 item encontrado'
             : `${results.length} itens encontrados`}
         </p>
-        {results.length > 0 ? (
-          <ul className={styles.grid}>
-            {results.map((product) => (
-              <li key={product.slug}>
-                <ProductCard product={product} />
-              </li>
-            ))}
-          </ul>
+        {groups.length > 0 ? (
+          groups.map(({ title, className, items }) => (
+            <section key={title} className={styles.group} aria-label={title}>
+              <h2>{title}</h2>
+              <ul className={className}>
+                {items.map((product) => (
+                  <li key={product.slug}>
+                    <ProductCard product={product} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
         ) : (
           <div className={styles.empty}>
             <p>Nenhum item corresponde a esses filtros.</p>
@@ -92,7 +111,7 @@ export function HomePage() {
             </button>
           </div>
         )}
-      </section>
+      </div>
     </>
   )
 }

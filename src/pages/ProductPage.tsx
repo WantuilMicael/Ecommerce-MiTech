@@ -20,11 +20,29 @@ export function ProductPage() {
         title={product.name}
         description={`${product.name}: ${product.highlights.join(', ')}.`}
       />
-      <Link to="/">Voltar aos produtos</Link>
+      {product.category === 'servicos' ? (
+        <Link className="back-link" to="/?categoria=servicos">
+          Voltar aos serviços
+        </Link>
+      ) : (
+        <Link className="back-link" to="/">
+          Voltar aos produtos
+        </Link>
+      )}
       <div className={styles.layout}>
         <ProductGallery key={product.slug} images={product.images} />
         <div>
-          <h1 className={styles.title}>{product.name}</h1>
+          <h1 className={styles.title}>
+            {product.name.split(/( )/).map((word, index) =>
+              word.includes('-') ? (
+                <span key={index} className={styles.unbroken}>
+                  {word}
+                </span>
+              ) : (
+                word
+              ),
+            )}
+          </h1>
           {product.billing === 'quote' ? (
             <>
               <p className={styles.quoteNote}>

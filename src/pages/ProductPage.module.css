@@ -1,13 +1,23 @@
 .layout {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   gap: 2rem clamp(2rem, 6vw, 5rem);
   align-items: start;
-  margin-top: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 52rem) {
+  .layout {
+    grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+  }
 }
 
 .title {
   font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem);
+}
+
+/* Evita quebrar nomes com hífen, como "TP-Link". */
+.unbroken {
+  white-space: nowrap;
 }
 
 .price {
