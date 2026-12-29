@@ -1,0 +1,40 @@
+import { Link, useParams } from 'react-router'
+import { PageMeta } from '../components/PageMeta'
+import { ProductGallery } from '../components/ProductGallery'
+import { findProduct } from '../data/products'
+import { formatPrice } from '../utils/format'
+import { NotFoundPage } from './NotFoundPage'
+import styles from './ProductPage.module.css'
+
+export function ProductPage() {
+  const { slug } = useParams()
+  const product = findProduct(slug)
+  if (!product) return <NotFoundPage />
+
+  return (
+    <div className="container page">
+      <PageMeta
+        title={product.name}
+        description={`${product.name}: ${product.highlights.join(', ')}.`}
+      />
+      <Link to="/">Voltar aos produtos</Link>
+      <div className={styles.layout}>
+        <ProductGallery key={product.slug} images={product.images} />
+        <div>
+          <h1 className={styles.title}>{product.name}</h1>
+          <p className={styles.price}>
+            {formatPrice(product)}
+            {product.billing === 'once' && <span> à vista</span>}
+          </p>
+          <p className={styles.note}>{product.paymentNote}</p>
+          <h2 className={styles.specsTitle}>{product.specsTitle}</h2>
+          <ul className={styles.specs}>
+            {product.specs.map((spec) => (
+              <li key={spec}>{spec}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  )
+}

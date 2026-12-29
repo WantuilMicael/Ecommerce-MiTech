@@ -1,0 +1,22 @@
+.main {
+  width: 100%;
+  height: auto;
+}
+
+.thumbs {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+
+.thumbs button {
+  padding: 0.25rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.thumbs button[aria-pressed='true'] {
+  border-color: var(--cable);
+}

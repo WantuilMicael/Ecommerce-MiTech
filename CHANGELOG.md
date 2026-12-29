@@ -4,6 +4,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### `feature/frontend-react`
+
+- Reescreve o site em React, TypeScript e Vite, com novo design responsivo.
+- Adiciona busca, filtro por categoria e página 404.
+- Centraliza os produtos em `src/data/products.ts`.
+- Corrige o SSD do Latitude 5420 (512 GB nas duas telas), o preço mensal do técnico, os textos e as descrições de imagem.
+- Informa o total com juros nos parcelamentos.
+- Remove o formulário que expunha dados do cartão na URL e os links para perfis pessoais.
+
 ### `chore/setup-repositorio`
 
 - Adiciona README, guia de contribuição, histórico de mudanças e registro de decisões.
