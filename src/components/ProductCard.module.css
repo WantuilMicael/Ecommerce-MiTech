@@ -1,0 +1,79 @@
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 1.25rem;
+  align-items: baseline;
+}
+
+.card > :is(.photo, .cutout, .highlights) {
+  grid-column: 1 / -1;
+}
+
+.photo,
+.cutout {
+  margin-bottom: 0.65rem;
+}
+
+.cutout {
+  padding: clamp(1rem, 2vw, 1.75rem);
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+}
+
+.photo img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.card h3 a {
+  color: var(--ink);
+  text-decoration-color: transparent;
+}
+
+/* Torna o cartão inteiro clicável sem repetir links. */
+.card h3 a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-tile);
+  content: '';
+}
+
+/* O contorno de foco envolve o cartão todo, que é a área clicável. */
+.card h3 a:focus-visible {
+  outline: none;
+}
+
+.card h3 a:focus-visible::after {
+  outline: 3px solid var(--ink);
+  outline-offset: 5px;
+}
+
+.card:hover h3 a {
+  color: var(--cable);
+  text-decoration-color: currentcolor;
+}
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  color: var(--ink-soft);
+  list-style: none;
+}
+
+.price {
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Em telas estreitas, o preço vai para baixo do nome. */
+@media (max-width: 26rem) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

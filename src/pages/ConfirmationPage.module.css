@@ -1,0 +1,12 @@
+.lead {
+  max-width: 55ch;
+  margin-top: 1rem;
+}
+
+.summary {
+  max-width: 28rem;
+  margin-block: 2rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-tile);
+  background: var(--paper);
+}

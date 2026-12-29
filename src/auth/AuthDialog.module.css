@@ -1,0 +1,87 @@
+.dialog {
+  width: min(26rem, 100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(1.25rem, 5vw, 2.25rem);
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius-tile);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.wide {
+  width: min(40rem, 100% - 2rem);
+}
+
+.dialog::backdrop {
+  background: rgb(13 27 54 / 70%);
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.25rem;
+}
+
+.form fieldset {
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+  border: 0;
+}
+
+.form legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.row,
+.street {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  align-items: start;
+}
+
+.street {
+  grid-template-columns: minmax(0, 1fr) 7rem;
+}
+
+.showPassword {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  justify-self: start;
+  min-height: 1.75rem;
+}
+
+.showPassword input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--cable);
+}
+
+.switch {
+  margin-top: 1.25rem;
+}
+
+.close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  place-items: center;
+}
+
+@media (max-width: 34rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
