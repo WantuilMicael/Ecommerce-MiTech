@@ -19,3 +19,12 @@ afterEach(() => {
   localStorage.clear()
   sessionStorage.clear()
 })
+
+// O jsdom não calcula tamanhos, então o cabo da página inicial não é desenhado.
+vi.stubGlobal(
+  'ResizeObserver',
+  class {
+    observe() {}
+    disconnect() {}
+  },
+)

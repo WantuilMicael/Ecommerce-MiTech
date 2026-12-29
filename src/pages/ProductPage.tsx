@@ -1,6 +1,7 @@
 import { Link, useNavigate, useParams } from 'react-router'
 import { useCart } from '../cart/CartContext'
 import { PageMeta } from '../components/PageMeta'
+import { ProductName } from '../components/ProductName'
 import { ProductGallery } from '../components/ProductGallery'
 import { findProduct } from '../data/products'
 import { formatPrice } from '../utils/format'
@@ -21,27 +22,19 @@ export function ProductPage() {
         description={`${product.name}: ${product.highlights.join(', ')}.`}
       />
       {product.category === 'servicos' ? (
-        <Link className="back-link" to="/?categoria=servicos">
+        <Link viewTransition className="back-link" to="/?categoria=servicos">
           Voltar aos serviços
         </Link>
       ) : (
-        <Link className="back-link" to="/">
+        <Link viewTransition className="back-link" to="/">
           Voltar aos produtos
         </Link>
       )}
       <div className={styles.layout}>
-        <ProductGallery key={product.slug} images={product.images} />
+        <ProductGallery key={product.slug} product={product} />
         <div>
           <h1 className={styles.title}>
-            {product.name.split(/( )/).map((word, index) =>
-              word.includes('-') ? (
-                <span key={index} className={styles.unbroken}>
-                  {word}
-                </span>
-              ) : (
-                word
-              ),
-            )}
+            <ProductName name={product.name} />
           </h1>
           {product.billing === 'quote' ? (
             <>

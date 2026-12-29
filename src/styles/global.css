@@ -1,18 +1,19 @@
 :root {
-  --ink: #10203a;
+  --ink: #0d1b36;
   --ink-soft: #465670;
   --paper: #ffffff;
-  --mist: #e3ebf5;
-  --line: #c3cfdf;
-  --cable: #1557c0;
-  --cable-dark: #0e3f8f;
-  --orange: #e07a10;
+  --mist: #eaf0f9;
+  --line: #bccadd;
+  --cable: #1648dc;
+  --cable-dark: #0f36ab;
+  --orange: #f08a1d;
   --green: #1b7f4d;
   --brown: #7a4b2a;
   --danger: #b3261e;
   --page: 72rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
-  --radius: 6px;
+  --radius: 0.6rem;
+  --radius-tile: clamp(1rem, 2vw, 1.5rem);
 }
 
 *,
@@ -23,7 +24,7 @@
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--mist);
   color: var(--ink);
   font-family: 'Archivo Variable', system-ui, sans-serif;
   font-size: 1.0625rem;
@@ -51,15 +52,17 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
-  font-stretch: 118%;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.1rem, 1.3rem + 3.4vw, 3.75rem);
+  font-stretch: 122%;
+  font-weight: 780;
+  letter-spacing: -0.03em;
 }
 
 h2 {
-  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem);
-  font-weight: 700;
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.15rem);
+  font-stretch: 112%;
+  font-weight: 720;
+  letter-spacing: -0.02em;
 }
 
 h3 {
@@ -114,8 +117,8 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.9rem;
-  padding: 0.6rem 1.25rem;
+  min-height: 3.1rem;
+  padding: 0.6rem 1.5rem;
   border: 2px solid var(--cable);
   border-radius: var(--radius);
   background: var(--cable);
@@ -162,9 +165,22 @@ button {
     animation: none !important;
     transition: none !important;
   }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 /* Impede a rolagem da página atrás do modal. */
 html:has(dialog[open]) {
   overflow: hidden;
+}
+
+/* Superfície branca sobre o fundo do site. */
+.tile {
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--paper);
 }

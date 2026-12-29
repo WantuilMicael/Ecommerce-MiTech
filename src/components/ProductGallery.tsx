@@ -2,18 +2,14 @@ import { useState } from 'react'
 import type { Product } from '../types/product'
 import styles from './ProductGallery.module.css'
 
-export function ProductGallery({ images }: { images: Product['images'] }) {
+export function ProductGallery({ product: { images, category } }: { product: Product }) {
   const [selected, setSelected] = useState(0)
   const current = images[selected] ?? images[0]
   return (
     <div>
-      <img
-        className={styles.main}
-        src={current.src}
-        alt={current.alt}
-        width={450}
-        height={300}
-      />
+      <div className={`tile ${category === 'servicos' ? styles.photo : styles.cutout}`}>
+        <img src={current.src} alt={current.alt} width={450} height={300} />
+      </div>
       {images.length > 1 && (
         <ul className={styles.thumbs} aria-label="Fotos do produto">
           {images.map((image, index) => (

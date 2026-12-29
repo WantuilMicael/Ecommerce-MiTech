@@ -1,7 +1,22 @@
-.main {
+.photo,
+.cutout {
+  view-transition-name: foto-produto;
+}
+
+.photo img,
+.cutout img {
   width: 100%;
-  max-width: 28rem;
   height: auto;
+}
+
+.cutout {
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Limita ao tamanho do arquivo, para a foto não perder nitidez. */
+.cutout img {
+  max-width: 28rem;
+  margin-inline: auto;
 }
 
 .thumbs {
@@ -13,7 +28,7 @@
 
 .thumbs button {
   padding: 0.25rem;
-  border: 2px solid var(--line);
+  border: 2px solid transparent;
   border-radius: var(--radius);
   background: var(--paper);
 }

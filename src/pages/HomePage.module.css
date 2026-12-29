@@ -1,90 +1,100 @@
+/* A abertura continua o azul do menu: juntos, são a capa do cabo. */
 .hero {
-  padding-block: clamp(1rem, 2.5vw, 2rem) clamp(1.25rem, 2.5vw, 2rem);
-  overflow: hidden;
-  background: var(--mist);
+  padding-block: clamp(1rem, 4vw, 3rem) clamp(1.75rem, 4vw, 3rem);
+  background: var(--cable);
+  color: var(--paper);
 }
 
-.heroText {
-  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+.hero h1 {
+  font-size: clamp(2.2rem, 0.9rem + 5.1vw, 4.75rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
 }
 
-.heroText h1 {
-  max-width: 25ch;
-}
-
-.heroText p {
-  max-width: 46ch;
-  margin-top: 0.75rem;
-  font-size: 1.15rem;
-}
-
-.filters {
+.heroBottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem 2rem;
-  margin-bottom: 2rem;
+  gap: 1.25rem 3rem;
+  margin-top: clamp(1rem, 2.5vw, 2rem);
+}
+
+.heroBottom p {
+  max-width: 40ch;
+  font-size: 1.15rem;
 }
 
 .search {
-  flex: 0 1 20rem;
+  display: flex;
+  flex: 0 1 30rem;
+  min-width: 0;
+  padding: 0.35rem;
+  border-radius: 0.9rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.search:focus-within {
+  outline: 3px solid var(--paper);
+  outline-offset: 3px;
 }
 
 .search input {
+  flex: 1;
   width: 100%;
+  min-width: 0;
   min-height: 2.9rem;
-  padding: 0.5rem 0.85rem;
-  border: 1px solid var(--ink-soft);
-  border-radius: var(--radius);
-}
-
-.categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem clamp(0.75rem, 3vw, 1.5rem);
-}
-
-.categories button {
-  min-height: 2.9rem;
-  padding: 0;
+  padding-inline: 0.9rem;
   border: 0;
-  border-bottom: 4px solid transparent;
+  outline: none;
   background: none;
-  font-weight: 550;
 }
 
-.categories button:hover {
-  border-color: var(--line);
+.search button {
+  padding-inline: 1.25rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 650;
 }
 
-.categories button[aria-pressed='true'] {
-  border-color: var(--cable);
+.search button:focus-visible {
+  outline-color: var(--cable);
+  outline-offset: 2px;
 }
 
 .catalog {
-  padding-block: clamp(1.25rem, 3vw, 2rem) clamp(2rem, 5vw, 4rem);
+  padding-bottom: clamp(2.5rem, 7vw, 6rem);
+}
+
+.results {
+  padding-top: clamp(1.75rem, 4vw, 3rem);
+  scroll-margin-top: 4.5rem;
 }
 
 .group + .group {
-  margin-top: clamp(2.5rem, 6vw, 4rem);
+  margin-top: clamp(3rem, 7vw, 5.5rem);
 }
 
 .grid,
 .services {
   display: grid;
-  gap: 2.5rem 2rem;
+  gap: 2.5rem clamp(1rem, 2.5vw, 2rem);
   margin-top: 1.25rem;
   list-style: none;
 }
 
-/* Equipamentos em destaque; serviços em colunas mais estreitas. */
 .grid {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
 }
 
+/* As fotos dos serviços têm o dobro da resolução e pedem mais espaço. */
 .services {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
 }
 
 .empty {
