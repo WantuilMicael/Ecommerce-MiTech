@@ -1,7 +1,9 @@
 import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { useCart } from '../cart/CartContext'
 import styles from './Layout.module.css'
 
 export function Layout() {
+  const { itemCount } = useCart()
   return (
     <div className={styles.shell}>
       <a className={styles.skip} href="#conteudo">
@@ -17,6 +19,9 @@ export function Layout() {
               Produtos
             </NavLink>
             <NavLink to="/sobre">Sobre</NavLink>
+            <NavLink to="/carrinho" className={styles.cart}>
+              Carrinho ({itemCount})
+            </NavLink>
           </nav>
         </div>
       </header>

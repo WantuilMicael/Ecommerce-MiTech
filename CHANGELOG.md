@@ -4,6 +4,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### `feature/carrinho-pedido`
+
+- Adiciona carrinho salvo no navegador, com total à vista e mensalidade separados.
+- Adiciona pedido simulado com validação de CPF, e-mail, telefone, CEP e endereço.
+- Não pede dados de cartão nem envia ou salva dados pessoais.
+
 ### `fix/ajustes-visuais`
 
 - Corrige o cabo da página inicial, que era cortado no meio da tela.

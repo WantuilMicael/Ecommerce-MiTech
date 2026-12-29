@@ -41,3 +41,7 @@
 .specs li::marker {
   color: var(--cable);
 }
+
+.add {
+  margin-top: 1.5rem;
+}
