@@ -6,6 +6,7 @@
 }
 
 .intro img {
+  border-radius: var(--radius-tile);
   width: 100%;
   height: auto;
 }
@@ -63,7 +64,7 @@
   background:
     repeating-linear-gradient(90deg, var(--wire) 0 14px, transparent 14px 32px) top / 100%
       9px no-repeat,
-    linear-gradient(var(--mist), var(--mist)) top / 100% 9px no-repeat,
+    linear-gradient(var(--paper), var(--paper)) top / 100% 9px no-repeat,
     linear-gradient(var(--wire), var(--wire)) bottom / 100% 9px no-repeat;
   content: '';
 }

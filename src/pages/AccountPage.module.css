@@ -8,7 +8,8 @@
 
 .details {
   padding: 1.25rem 1.5rem 1.5rem;
-  background: var(--mist);
+  border-radius: var(--radius-tile);
+  background: var(--paper);
 }
 
 .data {

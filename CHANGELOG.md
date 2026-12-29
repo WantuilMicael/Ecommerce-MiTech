@@ -4,6 +4,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### `feature/visual-moderno`
+
+- Refaz cores, títulos, menu, cartões e superfícies do site (decisão 0003).
+- Transforma o cabo da página inicial em filtro: cada par de fios liga em uma categoria.
+- Leva a busca para a abertura e mantém o menu visível durante a rolagem.
+- Anima a foto do cartão até a página do produto, nos navegadores que permitem.
+
 ### `feature/historico-pedidos`
 
 - Mostra na área do cliente os pedidos feitos com a conta, do mais recente ao mais antigo.

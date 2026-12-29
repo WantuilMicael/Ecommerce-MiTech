@@ -157,3 +157,12 @@ it('separa produtos de serviços e leva o foco à página aberta', async () => {
   await heading('Estrutura de redes')
   expect(screen.getByRole('main')).toHaveFocus()
 })
+
+it('filtra pela categoria ligada ao cabo', async () => {
+  const { router, user } = renderAt('/')
+  const option = screen.getByRole('button', { name: 'Notebooks' })
+  await user.click(option)
+  expect(option).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getAllByRole('article')).toHaveLength(2)
+  expect(router.state.location.search).toBe('?categoria=notebooks')
+})

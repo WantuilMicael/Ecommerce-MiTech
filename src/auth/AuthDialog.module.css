@@ -4,7 +4,7 @@
   padding: clamp(1.25rem, 5vw, 2.25rem);
   overflow-y: auto;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: var(--radius-tile);
   background: var(--paper);
   color: var(--ink);
 }
@@ -14,7 +14,7 @@
 }
 
 .dialog::backdrop {
-  background: rgb(16 32 58 / 65%);
+  background: rgb(13 27 54 / 70%);
 }
 
 .form {
