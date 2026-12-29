@@ -45,3 +45,8 @@
 .add {
   margin-top: 1.5rem;
 }
+
+.quoteNote {
+  max-width: 45ch;
+  margin-top: 1rem;
+}

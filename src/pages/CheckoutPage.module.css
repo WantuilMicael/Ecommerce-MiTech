@@ -31,32 +31,6 @@
   align-items: start;
 }
 
-.field label {
-  display: block;
-  margin-bottom: 0.35rem;
-  font-weight: 600;
-}
-
-.field input,
-.field select {
-  width: 100%;
-  min-height: 2.9rem;
-  padding: 0.5rem 0.85rem;
-  border: 1px solid var(--ink-soft);
-  border-radius: var(--radius);
-  background: var(--paper);
-}
-
-.field [aria-invalid='true'] {
-  border: 2px solid var(--danger);
-}
-
-.error {
-  margin-top: 0.35rem;
-  color: var(--danger);
-  font-size: 0.95rem;
-}
-
 .payment {
   display: flex;
   flex-wrap: wrap;

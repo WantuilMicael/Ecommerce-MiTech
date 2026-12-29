@@ -7,6 +7,7 @@ export function formatCurrency(cents: number): string {
 }
 
 export function formatPrice(product: Product): string {
+  if (product.billing === 'quote') return 'Solicitar orçamento'
   const price = formatCurrency(product.priceInCents)
   return product.billing === 'monthly' ? `${price} por mês` : price
 }

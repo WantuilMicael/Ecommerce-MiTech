@@ -14,6 +14,7 @@ import {
 } from '../checkout/checkout'
 import { createOrder } from '../checkout/order'
 import { EmptyCart } from '../components/EmptyCart'
+import { Field, FieldError } from '../components/Field'
 import { OrderTotals } from '../components/OrderTotals'
 import { PageMeta } from '../components/PageMeta'
 import styles from './CheckoutPage.module.css'
@@ -47,27 +48,6 @@ export function CheckoutPage() {
     dispatch({ type: 'clear' })
   }
 
-  /** Propriedades comuns a todos os campos, incluindo a ligação com o erro. */
-  function fieldProps(field: CheckoutField) {
-    return {
-      id: field,
-      name: field,
-      value: form[field],
-      'aria-invalid': Boolean(errors[field]),
-      'aria-describedby': errors[field] ? `${field}-erro` : undefined,
-    }
-  }
-
-  function renderError(field: CheckoutField) {
-    return (
-      errors[field] && (
-        <p id={`${field}-erro`} className={styles.error}>
-          {errors[field]}
-        </p>
-      )
-    )
-  }
-
   function renderInput(
     field: CheckoutField,
     label: string,
@@ -77,16 +57,17 @@ export function CheckoutPage() {
     }: InputHTMLAttributes<HTMLInputElement> & { mask?: (value: string) => string } = {},
   ) {
     return (
-      <div className={styles.field}>
-        <label htmlFor={field}>{label}</label>
-        <input
-          type="text"
-          {...props}
-          {...fieldProps(field)}
-          onChange={(event) => update(field, mask(event.target.value))}
-        />
-        {renderError(field)}
-      </div>
+      <Field name={field} label={label} error={errors[field]}>
+        {(control) => (
+          <input
+            type="text"
+            {...props}
+            {...control}
+            value={form[field]}
+            onChange={(event) => update(field, mask(event.target.value))}
+          />
+        )}
+      </Field>
     )
   }
 
@@ -137,20 +118,21 @@ export function CheckoutPage() {
               })}
               {renderInput('bairro', 'Bairro', { autoComplete: 'address-level3' })}
               {renderInput('cidade', 'Cidade', { autoComplete: 'address-level2' })}
-              <div className={styles.field}>
-                <label htmlFor="estado">Estado</label>
-                <select
-                  {...fieldProps('estado')}
-                  autoComplete="address-level1"
-                  onChange={(event) => update('estado', event.target.value)}
-                >
-                  <option value="">Selecione</option>
-                  {states.map((state) => (
-                    <option key={state}>{state}</option>
-                  ))}
-                </select>
-                {renderError('estado')}
-              </div>
+              <Field name="estado" label="Estado" error={errors.estado}>
+                {(control) => (
+                  <select
+                    {...control}
+                    value={form.estado}
+                    autoComplete="address-level1"
+                    onChange={(event) => update('estado', event.target.value)}
+                  >
+                    <option value="">Selecione</option>
+                    {states.map((state) => (
+                      <option key={state}>{state}</option>
+                    ))}
+                  </select>
+                )}
+              </Field>
             </div>
           </fieldset>
           <fieldset aria-describedby={errors.pagamento ? 'pagamento-erro' : undefined}>
@@ -169,7 +151,9 @@ export function CheckoutPage() {
                 </label>
               ))}
             </div>
-            {renderError('pagamento')}
+            {errors.pagamento && (
+              <FieldError id="pagamento-erro">{errors.pagamento}</FieldError>
+            )}
           </fieldset>
         </div>
         <aside className={styles.summary} aria-label="Resumo do pedido">

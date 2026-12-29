@@ -24,6 +24,10 @@ describe('cartReducer', () => {
     expect([set(0), set(NaN), set(99)]).toEqual([1, 1, 10])
   })
 
+  it('não aceita serviço sob orçamento', () => {
+    expect(cartReducer([], { type: 'add', slug: 'estrutura-de-redes' })).toEqual([])
+  })
+
   it('ignora produto desconhecido', () => {
     expect(cartReducer([], { type: 'add', slug: 'nao-existe' })).toEqual([])
   })

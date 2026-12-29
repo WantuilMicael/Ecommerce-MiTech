@@ -4,6 +4,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### `feature/servicos-orcamento`
+
+- Adiciona os serviços Estrutura de redes, Configuração de servidores e Configuração de estações de trabalho, sob orçamento.
+- Adiciona a página de solicitação de orçamento, simulada como o pedido.
+- Troca as fotos do Técnico de Informática e registra os créditos em `docs/creditos-imagens.md`.
+
 ### `fix/menu-celular`
 
 - Mantém os itens do menu em uma só linha no celular.

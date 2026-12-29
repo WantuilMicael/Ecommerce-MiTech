@@ -1,4 +1,4 @@
-import type { Category, Product } from '../types/product'
+import type { Category, PricedProduct, Product } from '../types/product'
 
 export const categories: { id: Category; label: string }[] = [
   { id: 'notebooks', label: 'Notebooks' },
@@ -160,17 +160,97 @@ export const products: Product[] = [
     images: [
       {
         src: '/imagens/produtos/tecnico-1.jpg',
-        alt: 'Técnico organizando cabos de rede azuis em um rack',
-      },
-      {
-        src: '/imagens/produtos/tecnico-2.jpg',
-        alt: 'Técnico trabalhando em um rack de rede ao lado de outra pessoa',
+        alt: 'Técnico montando os componentes de um computador',
       },
     ],
     maxQuantity: 1,
+  },
+  {
+    slug: 'estrutura-de-redes',
+    name: 'Estrutura de redes',
+    category: 'servicos',
+    billing: 'quote',
+    highlights: [
+      'Cabeamento estruturado',
+      'Organização de racks',
+      'Switches e roteadores',
+      'Wi-Fi para empresas',
+    ],
+    specsTitle: 'O que podemos fazer',
+    specs: [
+      'Projeto da rede de acordo com o espaço e o número de pontos',
+      'Passagem, crimpagem e identificação de cabos',
+      'Montagem e organização de racks',
+      'Instalação de switches, roteadores e pontos de acesso Wi-Fi',
+      'Testes de conexão em todos os pontos',
+    ],
+    images: [
+      {
+        src: '/imagens/produtos/redes-1.jpg',
+        alt: 'Cabos de rede azuis e cinza ligados a um painel com portas numeradas',
+      },
+    ],
+  },
+  {
+    slug: 'configuracao-de-servidores',
+    name: 'Configuração de servidores',
+    category: 'servicos',
+    billing: 'quote',
+    highlights: [
+      'Instalação do sistema',
+      'Usuários e permissões',
+      'Arquivos compartilhados',
+      'Rotina de backup',
+    ],
+    specsTitle: 'O que podemos fazer',
+    specs: [
+      'Instalação e configuração do sistema operacional',
+      'Criação de usuários, grupos e permissões de acesso',
+      'Compartilhamento de arquivos e impressoras',
+      'Configuração de backup',
+      'Atualizações e ajustes de segurança',
+    ],
+    images: [
+      {
+        src: '/imagens/produtos/servidores-1.jpg',
+        alt: 'Três servidores Dell empilhados em um rack',
+      },
+    ],
+  },
+  {
+    slug: 'configuracao-de-estacoes-de-trabalho',
+    name: 'Configuração de estações de trabalho',
+    category: 'servicos',
+    billing: 'quote',
+    highlights: [
+      'Computadores prontos para uso',
+      'Instalação de programas',
+      'Conexão à rede e impressoras',
+      'Transferência de arquivos',
+    ],
+    specsTitle: 'O que podemos fazer',
+    specs: [
+      'Montagem e instalação de computadores, monitores e acessórios',
+      'Instalação do sistema e dos programas usados pela equipe',
+      'Conexão à rede, às impressoras e aos arquivos da empresa',
+      'Transferência de arquivos do computador antigo',
+      'Padronização das configurações entre os computadores',
+    ],
+    images: [
+      {
+        src: '/imagens/produtos/estacoes-1.jpg',
+        alt: 'Escritório com fileiras de mesas, monitores e notebooks',
+      },
+    ],
   },
 ]
 
 export function findProduct(slug: string | undefined): Product | undefined {
   return products.find((product) => product.slug === slug)
+}
+
+/** Busca apenas itens que podem ir para o carrinho. */
+export function findPricedProduct(slug: string): PricedProduct | undefined {
+  const product = findProduct(slug)
+  return product?.billing === 'quote' ? undefined : product
 }

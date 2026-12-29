@@ -1,0 +1,29 @@
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.field textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.field [aria-invalid='true'] {
+  border: 2px solid var(--danger);
+}
+
+.error {
+  margin-top: 0.35rem;
+  color: var(--danger);
+  font-size: 0.95rem;
+}
