@@ -4,6 +4,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+## [1.0.0] - 2026-12-29
+
 ### `docs/branches-no-github`
 
 - Define que só `main` e `developer` são enviadas ao GitHub.
