@@ -2,6 +2,7 @@ import type { RouteObject } from 'react-router'
 import { Layout } from './components/Layout'
 import { AboutPage } from './pages/AboutPage'
 import { HomePage } from './pages/HomePage'
+import { AccountPage } from './pages/AccountPage'
 import { CartPage } from './pages/CartPage'
 import { CheckoutPage } from './pages/CheckoutPage'
 import { ConfirmationPage } from './pages/ConfirmationPage'
@@ -19,6 +20,7 @@ export const routes: RouteObject[] = [
       { path: 'pedido', element: <CheckoutPage /> },
       { path: 'pedido/confirmado', element: <ConfirmationPage /> },
       { path: 'orcamento/:slug', element: <QuotePage /> },
+      { path: 'conta', element: <AccountPage /> },
       { path: 'sobre', element: <AboutPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],

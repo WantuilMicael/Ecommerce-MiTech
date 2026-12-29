@@ -4,6 +4,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### `feature/area-cliente`
+
+- Adiciona "Entrar" ao menu, com modal de login e de cadastro.
+- Adiciona a área do cliente, com dados cadastrados, saída e exclusão da conta.
+- Guarda a conta apenas no navegador, com hash da senha (decisão 0002).
+- Reúne máscaras, validações e estado de formulários em código compartilhado.
+
 ### `feature/icone-carrinho`
 
 - Troca a palavra "Carrinho" do menu por um ícone com a quantidade de itens.

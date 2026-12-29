@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { expect, it } from 'vitest'
+import { AuthProvider } from './auth/AuthProvider'
 import { CartProvider } from './cart/CartProvider'
 import { products } from './data/products'
 import { routes } from './routes'
@@ -10,9 +11,11 @@ import { routes } from './routes'
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
   render(
-    <CartProvider>
-      <RouterProvider router={router} />
-    </CartProvider>,
+    <AuthProvider>
+      <CartProvider>
+        <RouterProvider router={router} />
+      </CartProvider>
+    </AuthProvider>,
   )
   return { router, user: userEvent.setup() }
 }
