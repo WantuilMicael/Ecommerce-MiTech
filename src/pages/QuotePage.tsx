@@ -52,7 +52,9 @@ export function QuotePage() {
         title={`Orçamento: ${service.name}`}
         description={`Solicite um orçamento de ${service.name.toLowerCase()} à MiTech.`}
       />
-      <Link to={`/produtos/${service.slug}`}>Voltar ao serviço</Link>
+      <Link className="back-link" to={`/produtos/${service.slug}`}>
+        Voltar ao serviço
+      </Link>
       <h1 className={styles.title}>Solicitar orçamento</h1>
       <p className={styles.service}>{service.name}</p>
       <p className={styles.notice}>

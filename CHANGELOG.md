@@ -4,6 +4,14 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### `fix/design-e-acessibilidade`
+
+- Reduz a abertura da página inicial, para os produtos aparecerem antes.
+- Separa produtos de serviços e renomeia o filtro "Redes" para "Roteadores".
+- Mostra as fotos dos produtos sem ampliar além do tamanho do arquivo.
+- Reforça o contorno de foco, leva o foco à página aberta e aumenta links pequenos.
+- Mantém o menu em uma linha em celulares de 360 px.
+
 ### `fix/funcionamento-e-servidor`
 
 - Preenche o pedido com os dados da conta, também ao entrar durante a compra.

@@ -7,7 +7,7 @@ export function ProductCard({ product }: { product: Product }) {
   const [cover] = product.images
   return (
     <article className={styles.card}>
-      <img src={cover.src} alt={cover.alt} width={450} height={300} />
+      <img src={cover.src} alt={cover.alt} width={450} height={300} loading="lazy" />
       <h3>
         <Link to={`/produtos/${product.slug}`}>{product.name}</Link>
       </h3>

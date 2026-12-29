@@ -16,15 +16,15 @@ export function NetworkCable() {
   return (
     <svg
       className={styles.cable}
-      viewBox="0 0 1440 260"
-      preserveAspectRatio="xMinYMid slice"
+      viewBox="0 0 600 260"
+      preserveAspectRatio="xMinYMid meet"
       aria-hidden="true"
     >
       <g fill="none" strokeWidth="13">
         {wires.map(({ color, striped }, index) => {
           const start = 130 + (index - 3.5) * 7
           const end = 20 + index * 31.4
-          const path = `M250 ${start} C 430 ${start} 420 ${end} 620 ${end} H 1460`
+          const path = `M250 ${start} C 430 ${start} 420 ${end} 620 ${end} H 9000`
           return striped ? (
             <g key={index}>
               <path d={path} stroke="var(--paper)" />

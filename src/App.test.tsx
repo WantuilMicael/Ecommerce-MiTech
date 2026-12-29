@@ -146,3 +146,13 @@ it('mostra uma página em português quando ocorre um erro', async () => {
   render(<RouterProvider router={router} />)
   expect(await heading('Esta página não abriu')).toBeVisible()
 })
+
+it('separa produtos de serviços e leva o foco à página aberta', async () => {
+  const { user } = renderAt('/')
+  const group = (name: string) => within(screen.getByRole('region', { name }))
+  expect(group('Produtos').getAllByRole('article')).toHaveLength(3)
+  expect(group('Serviços').getAllByRole('article')).toHaveLength(4)
+  await user.click(screen.getByRole('link', { name: 'Estrutura de redes' }))
+  await heading('Estrutura de redes')
+  expect(screen.getByRole('main')).toHaveFocus()
+})

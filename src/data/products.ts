@@ -2,7 +2,7 @@ import type { Category, PricedProduct, Product } from '../types/product'
 
 export const categories: { id: Category; label: string }[] = [
   { id: 'notebooks', label: 'Notebooks' },
-  { id: 'redes', label: 'Redes' },
+  { id: 'redes', label: 'Roteadores' },
   { id: 'servicos', label: 'Serviços' },
 ]
 

@@ -95,7 +95,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--orange);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -128,6 +128,12 @@ button {
   border-color: var(--cable-dark);
   background: var(--cable-dark);
   color: var(--paper);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
 .link-button {
