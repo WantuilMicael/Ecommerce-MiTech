@@ -1,0 +1,27 @@
+.lead {
+  max-width: 42ch;
+  margin-block: 1.25rem 3rem;
+  font-size: 1.3rem;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.6rem 2rem;
+  margin-top: 1rem;
+}
+
+.contact dt {
+  font-weight: 650;
+}
+
+@media (max-width: 32rem) {
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .contact dd {
+    margin-bottom: 1rem;
+  }
+}

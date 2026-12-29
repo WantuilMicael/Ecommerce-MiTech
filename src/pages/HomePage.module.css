@@ -1,0 +1,82 @@
+.hero {
+  padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  overflow: hidden;
+  background: var(--mist);
+}
+
+.heroText {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.heroText h1 {
+  max-width: 19ch;
+}
+
+.heroText p {
+  max-width: 46ch;
+  margin-top: 1rem;
+  font-size: 1.2rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-block: 1.5rem 2.5rem;
+}
+
+.search {
+  flex: 0 1 20rem;
+}
+
+.search label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.search input {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: var(--radius);
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.categories button {
+  min-height: 2.9rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: none;
+  font-weight: 550;
+}
+
+.categories button:hover {
+  border-color: var(--line);
+}
+
+.categories button[aria-pressed='true'] {
+  border-color: var(--cable);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 2.5rem 2rem;
+  list-style: none;
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}

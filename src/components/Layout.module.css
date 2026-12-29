@@ -1,0 +1,80 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.skip {
+  position: absolute;
+  z-index: 2;
+  top: -5rem;
+  left: var(--gutter);
+  padding: 0.6rem 1rem;
+  background: var(--paper);
+}
+
+.skip:focus {
+  top: 0.5rem;
+}
+
+.header {
+  background: var(--mist);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2.5rem);
+  min-height: 4.5rem;
+}
+
+.brand {
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: clamp(0.9rem, 3vw, 2rem);
+}
+
+.nav a {
+  padding-block: 0.5rem;
+  border-bottom: 3px solid transparent;
+  color: var(--ink);
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.nav a:hover,
+.nav a[aria-current='page'] {
+  border-color: var(--cable);
+}
+
+.main {
+  flex: 1;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.footer {
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.95rem;
+}
+
+.footerBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.75rem;
+}

@@ -9,12 +9,12 @@
 
 Cada mudança tem a sua própria branch, criada a partir de `developer`:
 
-| Prefixo    | Quando usar                               | Exemplo               |
-| ---------- | ----------------------------------------- | --------------------- |
-| `feature/` | Funcionalidade nova                       | `feature/carrinho`    |
-| `fix/`     | Correção de erro                          | `fix/preco-latitude`  |
+| Prefixo    | Quando usar                                | Exemplo               |
+| ---------- | ------------------------------------------ | --------------------- |
+| `feature/` | Funcionalidade nova                        | `feature/carrinho`    |
+| `fix/`     | Correção de erro                           | `fix/preco-latitude`  |
 | `chore/`   | Configuração, dependências, infraestrutura | `chore/docker`        |
-| `docs/`    | Somente documentação                      | `docs/guia-de-deploy` |
+| `docs/`    | Somente documentação                       | `docs/guia-de-deploy` |
 
 Fluxo: `developer` → branch da mudança → `developer` → homologação → `main`.
 Não faça commits diretamente em `main` nem em `developer`.
