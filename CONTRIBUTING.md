@@ -19,6 +19,9 @@ Cada mudança tem a sua própria branch, criada a partir de `developer`:
 Fluxo: `developer` → branch da mudança → `developer` → homologação → `main`.
 Não faça commits diretamente em `main` nem em `developer`.
 
+No GitHub ficam apenas `main` e `developer`. As branches de mudança são locais: são
+integradas em `developer` com `git merge --no-ff` e não são enviadas.
+
 ## Commits
 
 Seguimos o padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/),
