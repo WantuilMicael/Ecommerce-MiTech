@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
 import { useCart } from '../cart/CartContext'
+import { CartIcon } from './CartIcon'
 import styles from './Layout.module.css'
 
 export function Layout() {
@@ -19,8 +20,14 @@ export function Layout() {
               Produtos
             </NavLink>
             <NavLink to="/sobre">Sobre</NavLink>
-            <NavLink to="/carrinho" className={styles.cart}>
-              Carrinho ({itemCount})
+            <NavLink
+              to="/carrinho"
+              className={styles.cart}
+              aria-label={`Carrinho (${itemCount})`}
+              title="Carrinho"
+            >
+              <CartIcon />
+              {itemCount > 0 && <span className={styles.count}>{itemCount}</span>}
             </NavLink>
           </nav>
         </div>
