@@ -4,6 +4,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### `feature/pagina-sobre`
+
+- Reescreve a página Sobre, com história, missão e quatro valores.
+- Troca endereço, telefone e e-mail por dados fictícios que não pertencem a ninguém.
+
 ### `feature/servicos-orcamento`
 
 - Adiciona os serviços Estrutura de redes, Configuração de servidores e Configuração de estações de trabalho, sob orçamento.
