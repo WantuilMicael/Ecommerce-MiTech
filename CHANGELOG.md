@@ -4,6 +4,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### `feature/historico-pedidos`
+
+- Mostra na área do cliente os pedidos feitos com a conta, do mais recente ao mais antigo.
+- Guarda só o resumo do pedido, no navegador e separado por conta (decisão 0002).
+- Apaga os pedidos junto com a conta.
+
 ### `fix/design-e-acessibilidade`
 
 - Reduz a abertura da página inicial, para os produtos aparecerem antes.

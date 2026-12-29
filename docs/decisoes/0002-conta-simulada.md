@@ -13,7 +13,9 @@ dados (decisão 0001).
 - Guardar as contas no `localStorage` do navegador, com nome, CPF, e-mail e endereço.
 - Guardar da senha apenas o hash PBKDF2-SHA-256, com sal por conta e 600 mil iterações.
 - Avisar no cadastro que a conta é uma demonstração e pedir uma senha exclusiva.
-- Mostrar só parte do CPF e permitir excluir a conta e os dados na área do cliente.
+- Guardar os pedidos feitos com a conta aberta, sem dados pessoais além do e-mail que os
+  liga à conta. Pedidos feitos sem entrar não são guardados.
+- Mostrar só parte do CPF e permitir excluir a conta, os dados e os pedidos na área do cliente.
 
 ## Consequências
 
@@ -22,4 +24,5 @@ dados (decisão 0001).
 - Quem tem acesso ao computador consegue ler os dados salvos. **Isto não é autenticação
   real** e não deve receber dados de clientes de verdade.
 - O cadastro exige `localhost` ou HTTPS, por usar a Web Crypto API.
-- Com uma API, só `src/auth/accountStorage.ts` precisa ser substituído.
+- Com uma API, `src/auth/accountStorage.ts` e `src/checkout/orderHistory.ts` precisam ser
+  substituídos.

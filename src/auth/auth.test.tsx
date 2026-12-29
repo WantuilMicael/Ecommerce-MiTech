@@ -177,3 +177,22 @@ it('abre o pedido já preenchido para quem entrou na conta', async () => {
   expect(screen.getByLabelText('CEP')).toHaveValue('00000-000')
   expect(screen.queryByText(/Já tem conta/)).not.toBeInTheDocument()
 })
+
+it('mostra na conta o pedido feito e o apaga junto com ela', async () => {
+  await createAccount(signup)
+  localStorage.setItem('mitech:carrinho', '[{"slug":"notebook-xps-13","quantity":2}]')
+  const user = renderAt('/pedido')
+  await user.type(screen.getByLabelText('Telefone'), '22999998888')
+  await user.click(screen.getByLabelText('Pix'))
+  await user.click(screen.getByRole('button', { name: 'Enviar pedido' }))
+  await user.click(await screen.findByRole('link', { name: 'Ver meus pedidos' }))
+
+  const orders = within(await screen.findByRole('region', { name: 'Meus pedidos' }))
+  expect(orders.getByRole('heading', { name: /Pedido MT-\d{6}/ })).toBeVisible()
+  expect(orders.getByText('2 x Notebook XPS 13')).toBeVisible()
+  expect(localStorage.getItem('mitech:pedidos')).not.toMatch(/529\.982|99999|Rua Teste/)
+
+  vi.spyOn(window, 'confirm').mockReturnValue(true)
+  await user.click(screen.getByRole('button', { name: 'Excluir conta' }))
+  expect(localStorage.getItem('mitech:pedidos')).toBe('[]')
+})

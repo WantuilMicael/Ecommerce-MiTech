@@ -1,10 +1,12 @@
+import { useAuth } from '../auth/AuthContext'
 import { Link, Navigate, useLocation } from 'react-router'
 import type { Order } from '../checkout/order'
-import { OrderTotals } from '../components/OrderTotals'
+import { OrderSummary } from '../components/OrderSummary'
 import { PageMeta } from '../components/PageMeta'
 import styles from './ConfirmationPage.module.css'
 
 export function ConfirmationPage() {
+  const { customer } = useAuth()
   const order = useLocation().state as Order | null
   if (!order) return <Navigate to="/" replace />
 
@@ -17,19 +19,17 @@ export function ConfirmationPage() {
         nada será cobrado ou entregue.
       </p>
       <div className={styles.summary}>
-        <ul>
-          {order.items.map(({ name, quantity }) => (
-            <li key={name}>
-              {quantity} x {name}
-            </li>
-          ))}
-        </ul>
-        <p>Pagamento: {order.payment}</p>
-        <OrderTotals totals={order.totals} />
+        <OrderSummary order={order} />
       </div>
-      <Link className="button" to="/">
-        Ver produtos
-      </Link>
+      {customer ? (
+        <Link className="button" to="/conta">
+          Ver meus pedidos
+        </Link>
+      ) : (
+        <Link className="button" to="/">
+          Ver produtos
+        </Link>
+      )}
     </div>
   )
 }

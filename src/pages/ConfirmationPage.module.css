@@ -9,8 +9,3 @@
   padding: 1.5rem;
   background: var(--mist);
 }
-
-.summary ul {
-  margin-bottom: 0.75rem;
-  list-style: none;
-}

@@ -86,6 +86,7 @@ it('compra um produto do início ao fim, sem pedir dados do cartão', async () =
   const { pathname, search, state } = router.state.location
   expect(pathname + search).toBe('/pedido/confirmado')
   expect(JSON.stringify(state)).not.toMatch(/52998224725|529\.982|cliente@/)
+  expect(localStorage.getItem('mitech:pedidos')).toBeNull()
 })
 
 it.each([
