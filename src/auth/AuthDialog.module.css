@@ -67,16 +67,6 @@
   margin-top: 1.25rem;
 }
 
-.link {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--cable);
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 .close {
   position: absolute;
   top: 0.75rem;

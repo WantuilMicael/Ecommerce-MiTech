@@ -11,6 +11,7 @@ export type CartAction =
   | { type: 'setQuantity'; slug: string; quantity: number }
   | { type: 'remove'; slug: string }
   | { type: 'clear' }
+  | { type: 'replace'; items: CartItem[] }
 
 export interface CartLine {
   product: PricedProduct
@@ -49,6 +50,8 @@ export function cartReducer(items: CartItem[], action: CartAction): CartItem[] {
       return items.filter((item) => item.slug !== action.slug)
     case 'clear':
       return []
+    case 'replace':
+      return action.items
   }
 }
 
@@ -70,12 +73,12 @@ export function getCartTotals(lines: CartLine[]): CartTotals {
   return { onceInCents: sum('once'), monthlyInCents: sum('monthly') }
 }
 
-const STORAGE_KEY = 'mitech:carrinho'
+export const CART_STORAGE_KEY = 'mitech:carrinho'
 
 /** Lê o carrinho salvo e descarta dados inválidos ou produtos que não existem mais. */
 export function loadCart(): CartItem[] {
   try {
-    const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+    const saved: unknown = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) ?? '[]')
     if (!Array.isArray(saved)) return []
     return saved.reduce<CartItem[]>((items, entry: Partial<CartItem> | null) => {
       if (typeof entry?.slug !== 'string' || typeof entry.quantity !== 'number')
@@ -95,7 +98,7 @@ export function loadCart(): CartItem[] {
 
 export function saveCart(items: CartItem[]): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items))
   } catch {
     // Sem armazenamento disponível, o carrinho dura até a página ser fechada.
   }

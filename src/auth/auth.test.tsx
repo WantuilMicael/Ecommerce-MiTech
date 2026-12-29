@@ -151,3 +151,29 @@ it('exclui a conta e os dados salvos, após confirmação', async () => {
   expect(localStorage.getItem('mitech:contas')).toBe('[]')
   expect(localStorage.getItem('mitech:sessao')).toBeNull()
 })
+
+it('entrar durante o pedido completa os campos sem apagar o que foi digitado', async () => {
+  await createAccount(signup)
+  localStorage.removeItem('mitech:sessao')
+  localStorage.setItem('mitech:carrinho', '[{"slug":"notebook-xps-13","quantity":1}]')
+  const user = renderAt('/pedido')
+  await user.type(screen.getByLabelText('Nome completo'), 'Outro Nome')
+  await user.click(
+    screen.getByRole('button', { name: 'Entre para preencher seus dados' }),
+  )
+  const dialog = within(screen.getByRole('dialog', { name: 'Entrar' }))
+  await user.type(dialog.getByLabelText('E-mail'), signup.email)
+  await user.type(dialog.getByLabelText('Senha'), signup.senha)
+  await user.click(dialog.getByRole('button', { name: 'Entrar' }))
+  await waitFor(() => expect(screen.getByLabelText('Rua')).toHaveValue('Rua Teste'))
+  expect(screen.getByLabelText('CPF')).toHaveValue('529.982.247-25')
+  expect(screen.getByLabelText('Nome completo')).toHaveValue('Outro Nome')
+})
+
+it('abre o pedido já preenchido para quem entrou na conta', async () => {
+  await createAccount(signup)
+  localStorage.setItem('mitech:carrinho', '[{"slug":"notebook-xps-13","quantity":1}]')
+  renderAt('/pedido')
+  expect(screen.getByLabelText('CEP')).toHaveValue('00000-000')
+  expect(screen.queryByText(/Já tem conta/)).not.toBeInTheDocument()
+})

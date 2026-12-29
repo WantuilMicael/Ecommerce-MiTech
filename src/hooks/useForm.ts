@@ -16,6 +16,14 @@ export function useForm<T extends Record<string, string>>(
     setErrors((current) => ({ ...current, [field]: undefined }))
   }
 
+  /** Preenche só os campos vazios, para não apagar o que já foi digitado. */
+  function fillEmpty(values: Partial<T>) {
+    setForm((current) => {
+      const missing = Object.entries(values).filter(([field]) => current[field] === '')
+      return { ...current, ...Object.fromEntries(missing) }
+    })
+  }
+
   /** Propriedades que ligam um campo de texto ao formulário. */
   function bind(field: FieldName) {
     return {
@@ -40,5 +48,5 @@ export function useForm<T extends Record<string, string>>(
     return !showErrors(event.currentTarget, validate(form))
   }
 
-  return { form, errors, update, bind, submit, showErrors }
+  return { form, errors, update, bind, fillEmpty, submit, showErrors }
 }

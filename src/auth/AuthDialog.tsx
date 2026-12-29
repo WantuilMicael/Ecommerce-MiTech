@@ -42,7 +42,7 @@ export function AuthDialog() {
         {isLogin ? 'Ainda não tem conta?' : 'Já tem conta?'}{' '}
         <button
           type="button"
-          className={styles.link}
+          className="link-button"
           onClick={() => setView(isLogin ? 'signup' : 'login')}
         >
           {isLogin ? 'Criar conta' : 'Entrar'}

@@ -13,7 +13,7 @@ interface StoredAccount {
 }
 
 const ACCOUNTS_KEY = 'mitech:contas'
-const SESSION_KEY = 'mitech:sessao'
+export const SESSION_KEY = 'mitech:sessao'
 const HASH_ITERATIONS = 600_000
 
 const toHex = (bytes: Uint8Array) =>
