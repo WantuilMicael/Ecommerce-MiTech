@@ -1,3 +1,4 @@
+import { deleteOrders } from '../checkout/orderHistory'
 import type { FormErrors } from '../hooks/useForm'
 import type { Customer, LoginForm, SignupForm } from './account'
 
@@ -124,5 +125,6 @@ export async function openSession({ email, senha }: LoginForm): Promise<Customer
 export function deleteAccount(email: string): void {
   const remaining = readAccounts().filter(({ customer }) => customer.email !== email)
   localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(remaining))
+  deleteOrders(email)
   closeSession()
 }

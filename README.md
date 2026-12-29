@@ -37,7 +37,7 @@ public/imagens/    fotos dos produtos
 src/
   auth/            conta simulada, login e cadastro
   cart/            regras e estado do carrinho
-  checkout/        validação e criação do pedido simulado
+  checkout/        validação, criação e histórico do pedido simulado
   components/      partes reutilizáveis da interface
   data/            produtos, categorias e textos da empresa
   hooks/           comportamentos reutilizáveis

@@ -9,6 +9,7 @@ import {
   type CheckoutField,
 } from '../checkout/checkout'
 import { createOrder } from '../checkout/order'
+import { saveOrder } from '../checkout/orderHistory'
 import { EmptyCart } from '../components/EmptyCart'
 import { Field, FieldError } from '../components/Field'
 import { OrderTotals } from '../components/OrderTotals'
@@ -37,10 +38,9 @@ export function CheckoutPage() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     if (!submit(event)) return
     const payment = paymentMethods.find(({ id }) => id === form.pagamento)?.label ?? ''
-    void navigate('/pedido/confirmado', {
-      replace: true,
-      state: createOrder(lines, totals, payment),
-    })
+    const order = createOrder(lines, totals, payment)
+    if (customer) saveOrder(customer.email, order)
+    void navigate('/pedido/confirmado', { replace: true, state: order })
     dispatch({ type: 'clear' })
   }
 
@@ -66,8 +66,10 @@ export function CheckoutPage() {
       <PageMeta title="Pedido" description="Finalize seu pedido na MiTech." />
       <h1>Fazer pedido</h1>
       <p className={styles.notice}>
-        Esta loja é uma demonstração. Os dados deste pedido não são enviados nem salvos, e
-        nada é cobrado.
+        Esta loja é uma demonstração. Nada é enviado nem cobrado.{' '}
+        {customer
+          ? 'Só o resumo do pedido fica salvo na sua conta, neste navegador.'
+          : 'Os dados deste pedido não ficam salvos.'}
       </p>
       {!customer && (
         <p className={styles.notice}>

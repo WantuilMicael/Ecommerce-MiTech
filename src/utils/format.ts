@@ -11,3 +11,9 @@ export function formatPrice(product: Product): string {
   const price = formatCurrency(product.priceInCents)
   return product.billing === 'monthly' ? `${price} por mês` : price
 }
+
+const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' })
+
+export function formatDate(iso: string): string {
+  return date.format(new Date(iso))
+}
