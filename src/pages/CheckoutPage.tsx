@@ -1,5 +1,6 @@
-import type { ComponentProps, FormEvent } from 'react'
+import { useState, type ComponentProps, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
+import { useAuth } from '../auth/AuthContext'
 import { useCart } from '../cart/CartContext'
 import {
   emptyForm,
@@ -20,7 +21,18 @@ import styles from './CheckoutPage.module.css'
 export function CheckoutPage() {
   const { lines, totals, dispatch } = useCart()
   const navigate = useNavigate()
-  const { form, errors, update, bind, submit } = useForm(emptyForm, validateCheckout)
+  const { customer, openDialog } = useAuth()
+  const { form, errors, update, bind, fillEmpty, submit } = useForm(
+    { ...emptyForm, ...customer },
+    validateCheckout,
+  )
+
+  // Entrar na conta durante o pedido completa os campos que faltam.
+  const [filledFor, setFilledFor] = useState(customer?.email)
+  if (customer && customer.email !== filledFor) {
+    setFilledFor(customer.email)
+    fillEmpty(customer)
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     if (!submit(event)) return
@@ -54,9 +66,17 @@ export function CheckoutPage() {
       <PageMeta title="Pedido" description="Finalize seu pedido na MiTech." />
       <h1>Fazer pedido</h1>
       <p className={styles.notice}>
-        Esta loja é uma demonstração. Seus dados não são enviados nem salvos, e nada é
-        cobrado.
+        Esta loja é uma demonstração. Os dados deste pedido não são enviados nem salvos, e
+        nada é cobrado.
       </p>
+      {!customer && (
+        <p className={styles.notice}>
+          Já tem conta?{' '}
+          <button type="button" className="link-button" onClick={openDialog}>
+            Entre para preencher seus dados
+          </button>
+        </p>
+      )}
       <form className={styles.layout} onSubmit={handleSubmit} noValidate>
         <div>
           <fieldset>

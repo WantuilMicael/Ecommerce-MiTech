@@ -5,12 +5,15 @@ import {
   deleteAccount,
   loadSession,
   openSession,
+  SESSION_KEY,
 } from './accountStorage'
+import { useStorageChange } from '../hooks/useStorageChange'
 import { AuthContext } from './AuthContext'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [customer, setCustomer] = useState(loadSession)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
+  useStorageChange(SESSION_KEY, () => setCustomer(loadSession()))
 
   const value = useMemo(
     () => ({

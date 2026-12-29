@@ -2,10 +2,11 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { AuthProvider } from './auth/AuthProvider'
 import { CartProvider } from './cart/CartProvider'
 import { products } from './data/products'
+import { ErrorPage } from './pages/ErrorPage'
 import { routes } from './routes'
 
 function renderAt(path: string) {
@@ -125,4 +126,23 @@ it('apresenta missão, valores e contato fictício na página Sobre', async () =
   const contact = within(screen.getByRole('region', { name: 'Contato' }))
   expect(contact.getByText('(22) 0000-0000')).toBeVisible()
   expect(contact.getByText('contato@mitech.example')).toBeVisible()
+})
+
+it('atualiza o carrinho quando outra aba o altera', async () => {
+  renderAt('/')
+  localStorage.setItem('mitech:carrinho', '[{"slug":"notebook-xps-13","quantity":3}]')
+  window.dispatchEvent(new StorageEvent('storage', { key: 'mitech:carrinho' }))
+  expect(await screen.findByRole('link', { name: 'Carrinho (3)' })).toBeVisible()
+})
+
+it('mostra uma página em português quando ocorre um erro', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+  const Broken = () => {
+    throw new Error('falha de teste')
+  }
+  const router = createMemoryRouter([
+    { element: <Broken />, errorElement: <ErrorPage />, path: '/' },
+  ])
+  render(<RouterProvider router={router} />)
+  expect(await heading('Esta página não abriu')).toBeVisible()
 })

@@ -4,6 +4,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### `fix/funcionamento-e-servidor`
+
+- Preenche o pedido com os dados da conta, também ao entrar durante a compra.
+- Mantém carrinho e login iguais em todas as abas abertas.
+- Mostra uma página em português quando ocorre um erro inesperado.
+- Responde 404 para arquivos inexistentes e adiciona `robots.txt` e `Permissions-Policy`.
+
 ### `feature/area-cliente`
 
 - Adiciona "Entrar" ao menu, com modal de login e de cadastro.
