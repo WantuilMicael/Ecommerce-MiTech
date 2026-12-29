@@ -7,6 +7,7 @@ import { CheckoutPage } from './pages/CheckoutPage'
 import { ConfirmationPage } from './pages/ConfirmationPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { ProductPage } from './pages/ProductPage'
+import { QuotePage } from './pages/QuotePage'
 
 export const routes: RouteObject[] = [
   {
@@ -17,6 +18,7 @@ export const routes: RouteObject[] = [
       { path: 'carrinho', element: <CartPage /> },
       { path: 'pedido', element: <CheckoutPage /> },
       { path: 'pedido/confirmado', element: <ConfirmationPage /> },
+      { path: 'orcamento/:slug', element: <QuotePage /> },
       { path: 'sobre', element: <AboutPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],

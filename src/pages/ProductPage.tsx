@@ -25,21 +25,35 @@ export function ProductPage() {
         <ProductGallery key={product.slug} images={product.images} />
         <div>
           <h1 className={styles.title}>{product.name}</h1>
-          <p className={styles.price}>
-            {formatPrice(product)}
-            {product.billing === 'once' && <span> à vista</span>}
-          </p>
-          <p className={styles.note}>{product.paymentNote}</p>
-          <button
-            type="button"
-            className={`button ${styles.add}`}
-            onClick={() => {
-              dispatch({ type: 'add', slug: product.slug })
-              void navigate('/carrinho')
-            }}
-          >
-            Adicionar ao carrinho
-          </button>
+          {product.billing === 'quote' ? (
+            <>
+              <p className={styles.quoteNote}>
+                O valor depende do tamanho do projeto. Conte o que você precisa para
+                receber um orçamento.
+              </p>
+              <Link className={`button ${styles.add}`} to={`/orcamento/${product.slug}`}>
+                {formatPrice(product)}
+              </Link>
+            </>
+          ) : (
+            <>
+              <p className={styles.price}>
+                {formatPrice(product)}
+                {product.billing === 'once' && <span> à vista</span>}
+              </p>
+              <p className={styles.note}>{product.paymentNote}</p>
+              <button
+                type="button"
+                className={`button ${styles.add}`}
+                onClick={() => {
+                  dispatch({ type: 'add', slug: product.slug })
+                  void navigate('/carrinho')
+                }}
+              >
+                Adicionar ao carrinho
+              </button>
+            </>
+          )}
           <h2 className={styles.specsTitle}>{product.specsTitle}</h2>
           <ul className={styles.specs}>
             {product.specs.map((spec) => (

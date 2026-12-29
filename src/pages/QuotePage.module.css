@@ -1,0 +1,33 @@
+.title {
+  margin-top: 1.5rem;
+}
+
+.service {
+  margin-top: 0.5rem;
+  font-size: 1.3rem;
+  font-weight: 650;
+}
+
+.notice {
+  max-width: 60ch;
+  margin-top: 1rem;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 34rem;
+  margin-top: 2rem;
+}
+
+.form button {
+  justify-self: start;
+}
+
+.done:focus {
+  outline: none;
+}
+
+.back {
+  margin-top: 2rem;
+}

@@ -39,6 +39,7 @@ src/
   checkout/        validação e criação do pedido simulado
   components/      partes reutilizáveis da interface
   data/            produtos e categorias
+  quote/           validação do pedido de orçamento
   pages/           uma página por rota
   styles/          variáveis de tema e estilos globais
   types/           tipos compartilhados
@@ -52,4 +53,5 @@ registro em `src/data/products.ts`.
 
 - [Como contribuir](CONTRIBUTING.md): branches, commits e documentação
 - [Histórico de mudanças](CHANGELOG.md)
+- [Créditos das imagens](docs/creditos-imagens.md)
 - [Decisões técnicas](docs/decisoes/)

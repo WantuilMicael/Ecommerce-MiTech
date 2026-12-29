@@ -90,6 +90,14 @@ export function isValidCpf(value: string): boolean {
   return checkDigit(9) === Number(cpf[9]) && checkDigit(10) === Number(cpf[10])
 }
 
+export function isValidEmail(value: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
+}
+
+export function isValidPhone(value: string): boolean {
+  return digits(value).length >= 10
+}
+
 const requiredMessages: Partial<Record<CheckoutField, string>> = {
   nome: 'Informe seu nome.',
   rua: 'Informe a rua.',
@@ -106,10 +114,10 @@ export function validateCheckout(form: CheckoutForm): CheckoutErrors {
     if (!form[field as CheckoutField].trim()) errors[field as CheckoutField] = message
   }
   if (!isValidCpf(form.cpf)) errors.cpf = 'Informe um CPF válido, com 11 dígitos.'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+  if (!isValidEmail(form.email)) {
     errors.email = 'Informe um e-mail como nome@exemplo.com.'
   }
-  if (digits(form.telefone).length < 10) errors.telefone = 'Informe o telefone com DDD.'
+  if (!isValidPhone(form.telefone)) errors.telefone = 'Informe o telefone com DDD.'
   if (digits(form.cep).length !== 8) errors.cep = 'Informe o CEP com 8 dígitos.'
   return errors
 }

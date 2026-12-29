@@ -4,6 +4,7 @@ import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { expect, it } from 'vitest'
 import { CartProvider } from './cart/CartProvider'
+import { products } from './data/products'
 import { routes } from './routes'
 
 function renderAt(path: string) {
@@ -23,7 +24,7 @@ it('filtra os produtos pela busca e permite limpar os filtros', async () => {
   await user.type(screen.getByLabelText('Buscar'), 'geladeira')
   expect(screen.getByText('Nenhum item corresponde a esses filtros.')).toBeVisible()
   await user.click(screen.getByRole('button', { name: 'Limpar filtros' }))
-  expect(screen.getAllByRole('article')).toHaveLength(4)
+  expect(screen.getAllByRole('article')).toHaveLength(products.length)
 })
 
 it('mostra página não encontrada para rota ou produto inexistente', async () => {
@@ -81,4 +82,33 @@ it('compra um produto do início ao fim, sem pedir dados do cartão', async () =
   const { pathname, search, state } = router.state.location
   expect(pathname + search).toBe('/pedido/confirmado')
   expect(JSON.stringify(state)).not.toMatch(/52998224725|529\.982|cliente@/)
+})
+
+it.each([
+  ['estrutura-de-redes', 'Estrutura de redes'],
+  ['configuracao-de-servidores', 'Configuração de servidores'],
+  ['configuracao-de-estacoes-de-trabalho', 'Configuração de estações de trabalho'],
+])('solicita orçamento de %s, sem preço nem carrinho', async (slug, name) => {
+  const { user } = renderAt(`/produtos/${slug}`)
+  await heading(name)
+  expect(screen.queryByText(/R\$/)).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Adicionar ao carrinho' })).toBeNull()
+  await user.click(screen.getByRole('link', { name: 'Solicitar orçamento' }))
+  await heading('Solicitar orçamento')
+
+  const submit = screen.getByRole('button', { name: 'Solicitar orçamento' })
+  await user.click(submit)
+  expect(screen.getByLabelText('Nome completo')).toHaveFocus()
+
+  await user.type(screen.getByLabelText('Nome completo'), 'Cliente Teste')
+  await user.type(screen.getByLabelText('E-mail'), 'cliente@exemplo.com')
+  await user.type(screen.getByLabelText('Telefone'), '22999998888')
+  await user.type(screen.getByLabelText('O que você precisa?'), '10 pontos')
+  await user.click(submit)
+  expect(await heading('Orçamento solicitado')).toHaveFocus()
+})
+
+it('não abre orçamento para item com preço', async () => {
+  renderAt('/orcamento/notebook-xps-13')
+  expect(await heading('Página não encontrada')).toBeVisible()
 })

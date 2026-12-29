@@ -14,20 +14,22 @@ export function ProductGallery({ images }: { images: Product['images'] }) {
         width={450}
         height={300}
       />
-      <ul className={styles.thumbs} aria-label="Fotos do produto">
-        {images.map((image, index) => (
-          <li key={image.src}>
-            <button
-              type="button"
-              aria-label={`Ver foto ${index + 1}`}
-              aria-pressed={index === selected}
-              onClick={() => setSelected(index)}
-            >
-              <img src={image.src} alt="" width={90} height={60} />
-            </button>
-          </li>
-        ))}
-      </ul>
+      {images.length > 1 && (
+        <ul className={styles.thumbs} aria-label="Fotos do produto">
+          {images.map((image, index) => (
+            <li key={image.src}>
+              <button
+                type="button"
+                aria-label={`Ver foto ${index + 1}`}
+                aria-pressed={index === selected}
+                onClick={() => setSelected(index)}
+              >
+                <img src={image.src} alt="" width={90} height={60} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }

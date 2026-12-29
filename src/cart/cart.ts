@@ -1,5 +1,5 @@
-import { findProduct } from '../data/products'
-import type { Product } from '../types/product'
+import { findPricedProduct } from '../data/products'
+import type { PricedProduct } from '../types/product'
 
 export interface CartItem {
   slug: string
@@ -13,7 +13,7 @@ export type CartAction =
   | { type: 'clear' }
 
 export interface CartLine {
-  product: Product
+  product: PricedProduct
   quantity: number
   subtotalInCents: number
 }
@@ -34,12 +34,12 @@ export function cartReducer(items: CartItem[], action: CartAction): CartItem[] {
           quantity: current.quantity + 1,
         })
       }
-      return findProduct(action.slug)
+      return findPricedProduct(action.slug)
         ? [...items, { slug: action.slug, quantity: 1 }]
         : items
     }
     case 'setQuantity': {
-      const max = findProduct(action.slug)?.maxQuantity ?? 1
+      const max = findPricedProduct(action.slug)?.maxQuantity ?? 1
       const quantity = Math.min(Math.max(1, Math.trunc(action.quantity) || 1), max)
       return items.map((item) =>
         item.slug === action.slug ? { ...item, quantity } : item,
@@ -54,7 +54,7 @@ export function cartReducer(items: CartItem[], action: CartAction): CartItem[] {
 
 export function getCartLines(items: CartItem[]): CartLine[] {
   return items.flatMap(({ slug, quantity }) => {
-    const product = findProduct(slug)
+    const product = findPricedProduct(slug)
     return product
       ? [{ product, quantity, subtotalInCents: product.priceInCents * quantity }]
       : []
@@ -63,7 +63,7 @@ export function getCartLines(items: CartItem[]): CartLine[] {
 
 /** Compras únicas e mensalidades são somadas separadamente. */
 export function getCartTotals(lines: CartLine[]): CartTotals {
-  const sum = (billing: Product['billing']) =>
+  const sum = (billing: PricedProduct['billing']) =>
     lines
       .filter((line) => line.product.billing === billing)
       .reduce((total, line) => total + line.subtotalInCents, 0)
