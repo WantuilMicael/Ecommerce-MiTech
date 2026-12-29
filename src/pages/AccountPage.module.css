@@ -1,0 +1,32 @@
+.data {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.9rem 2rem;
+  margin-block: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.data dt {
+  font-weight: 650;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+.remove {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--danger);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.signedOut {
+  margin-block: 1rem 2rem;
+}

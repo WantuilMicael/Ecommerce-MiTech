@@ -1,24 +1,19 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { maskPhone } from '../checkout/checkout'
 import { Field } from '../components/Field'
 import { PageMeta } from '../components/PageMeta'
+import { TextField } from '../components/TextField'
 import { findProduct } from '../data/products'
-import {
-  emptyQuote,
-  validateQuote,
-  type QuoteErrors,
-  type QuoteField,
-} from '../quote/quote'
+import { useForm } from '../hooks/useForm'
+import { emptyQuote, validateQuote } from '../quote/quote'
+import { maskPhone } from '../utils/personalData'
 import { NotFoundPage } from './NotFoundPage'
 import styles from './QuotePage.module.css'
 
 export function QuotePage() {
   const { slug } = useParams()
-  const formRef = useRef<HTMLFormElement>(null)
   const doneRef = useRef<HTMLHeadingElement>(null)
-  const [form, setForm] = useState(emptyQuote)
-  const [errors, setErrors] = useState<QuoteErrors>({})
+  const { form, errors, update, bind, submit } = useForm(emptyQuote, validateQuote)
   const [done, setDone] = useState(false)
 
   useEffect(() => {
@@ -29,23 +24,6 @@ export function QuotePage() {
 
   const service = findProduct(slug)
   if (service?.billing !== 'quote') return <NotFoundPage />
-
-  function update(field: QuoteField, value: string) {
-    setForm((current) => ({ ...current, [field]: value }))
-    setErrors((current) => ({ ...current, [field]: undefined }))
-  }
-
-  function handleSubmit(event: FormEvent) {
-    event.preventDefault()
-    const found = validateQuote(form)
-    setErrors(found)
-    const firstInvalid = Object.keys(emptyQuote).find((field) => field in found)
-    if (firstInvalid) {
-      formRef.current?.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus()
-      return
-    }
-    setDone(true)
-  }
 
   if (done) {
     return (
@@ -80,39 +58,22 @@ export function QuotePage() {
       <p className={styles.notice}>
         Esta loja é uma demonstração. Seus dados não são enviados nem salvos.
       </p>
-      <form ref={formRef} className={styles.form} onSubmit={handleSubmit} noValidate>
-        <Field name="nome" label="Nome completo" error={errors.nome}>
-          {(control) => (
-            <input
-              {...control}
-              autoComplete="name"
-              value={form.nome}
-              onChange={(event) => update('nome', event.target.value)}
-            />
-          )}
-        </Field>
-        <Field name="email" label="E-mail" error={errors.email}>
-          {(control) => (
-            <input
-              {...control}
-              type="email"
-              autoComplete="email"
-              value={form.email}
-              onChange={(event) => update('email', event.target.value)}
-            />
-          )}
-        </Field>
-        <Field name="telefone" label="Telefone" error={errors.telefone}>
-          {(control) => (
-            <input
-              {...control}
-              type="tel"
-              autoComplete="tel-national"
-              value={form.telefone}
-              onChange={(event) => update('telefone', maskPhone(event.target.value))}
-            />
-          )}
-        </Field>
+      <form
+        className={styles.form}
+        onSubmit={(event) => {
+          if (submit(event)) setDone(true)
+        }}
+        noValidate
+      >
+        <TextField label="Nome completo" autoComplete="name" {...bind('nome')} />
+        <TextField label="E-mail" type="email" autoComplete="email" {...bind('email')} />
+        <TextField
+          label="Telefone"
+          type="tel"
+          autoComplete="tel-national"
+          mask={maskPhone}
+          {...bind('telefone')}
+        />
         <Field name="mensagem" label="O que você precisa?" error={errors.mensagem}>
           {(control) => (
             <textarea

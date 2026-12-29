@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import styles from './Field.module.css'
 
 interface ControlProps {
@@ -17,12 +17,13 @@ interface FieldProps {
 }
 
 export function Field({ name, label, error, children }: FieldProps) {
-  const errorId = `${name}-erro`
+  const id = useId()
+  const errorId = `${id}-erro`
   return (
     <div className={styles.field}>
-      <label htmlFor={name}>{label}</label>
+      <label htmlFor={id}>{label}</label>
       {children({
-        id: name,
+        id,
         name,
         'aria-invalid': Boolean(error),
         'aria-describedby': error ? errorId : undefined,
@@ -32,7 +33,7 @@ export function Field({ name, label, error, children }: FieldProps) {
   )
 }
 
-export function FieldError({ id, children }: { id: string; children: ReactNode }) {
+export function FieldError({ id, children }: { id?: string; children: ReactNode }) {
   return (
     <p id={id} className={styles.error}>
       {children}

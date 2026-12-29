@@ -1,10 +1,9 @@
-import { isValidEmail, isValidPhone } from '../checkout/checkout'
+import { isValidEmail, isValidPhone } from '../utils/personalData'
 
 export const emptyQuote = { nome: '', email: '', telefone: '', mensagem: '' }
 
 export type QuoteForm = typeof emptyQuote
-export type QuoteField = keyof QuoteForm
-export type QuoteErrors = Partial<Record<QuoteField, string>>
+export type QuoteErrors = Partial<Record<keyof QuoteForm, string>>
 
 export function validateQuote(form: QuoteForm): QuoteErrors {
   const errors: QuoteErrors = {}

@@ -1,15 +1,10 @@
-import { useRef, useState, type FormEvent, type InputHTMLAttributes } from 'react'
+import type { ComponentProps, FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { useCart } from '../cart/CartContext'
 import {
   emptyForm,
-  maskCep,
-  maskCpf,
-  maskPhone,
   paymentMethods,
-  states,
   validateCheckout,
-  type CheckoutErrors,
   type CheckoutField,
 } from '../checkout/checkout'
 import { createOrder } from '../checkout/order'
@@ -17,29 +12,18 @@ import { EmptyCart } from '../components/EmptyCart'
 import { Field, FieldError } from '../components/Field'
 import { OrderTotals } from '../components/OrderTotals'
 import { PageMeta } from '../components/PageMeta'
+import { TextField } from '../components/TextField'
+import { useForm } from '../hooks/useForm'
+import { maskCep, maskCpf, maskPhone, states } from '../utils/personalData'
 import styles from './CheckoutPage.module.css'
 
 export function CheckoutPage() {
   const { lines, totals, dispatch } = useCart()
   const navigate = useNavigate()
-  const formRef = useRef<HTMLFormElement>(null)
-  const [form, setForm] = useState(emptyForm)
-  const [errors, setErrors] = useState<CheckoutErrors>({})
+  const { form, errors, update, bind, submit } = useForm(emptyForm, validateCheckout)
 
-  function update(field: CheckoutField, value: string) {
-    setForm((current) => ({ ...current, [field]: value }))
-    setErrors((current) => ({ ...current, [field]: undefined }))
-  }
-
-  function handleSubmit(event: FormEvent) {
-    event.preventDefault()
-    const found = validateCheckout(form)
-    setErrors(found)
-    const firstInvalid = Object.keys(emptyForm).find((field) => field in found)
-    if (firstInvalid) {
-      formRef.current?.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus()
-      return
-    }
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    if (!submit(event)) return
     const payment = paymentMethods.find(({ id }) => id === form.pagamento)?.label ?? ''
     void navigate('/pedido/confirmado', {
       replace: true,
@@ -51,24 +35,9 @@ export function CheckoutPage() {
   function renderInput(
     field: CheckoutField,
     label: string,
-    {
-      mask = (value) => value,
-      ...props
-    }: InputHTMLAttributes<HTMLInputElement> & { mask?: (value: string) => string } = {},
+    props: Partial<ComponentProps<typeof TextField>> = {},
   ) {
-    return (
-      <Field name={field} label={label} error={errors[field]}>
-        {(control) => (
-          <input
-            type="text"
-            {...props}
-            {...control}
-            value={form[field]}
-            onChange={(event) => update(field, mask(event.target.value))}
-          />
-        )}
-      </Field>
-    )
+    return <TextField {...props} {...bind(field)} label={label} />
   }
 
   if (lines.length === 0) {
@@ -88,7 +57,7 @@ export function CheckoutPage() {
         Esta loja é uma demonstração. Seus dados não são enviados nem salvos, e nada é
         cobrado.
       </p>
-      <form ref={formRef} className={styles.layout} onSubmit={handleSubmit} noValidate>
+      <form className={styles.layout} onSubmit={handleSubmit} noValidate>
         <div>
           <fieldset>
             <legend>Dados pessoais</legend>

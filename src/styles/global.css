@@ -147,3 +147,8 @@ button {
     transition: none !important;
   }
 }
+
+/* Impede a rolagem da página atrás do modal. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

@@ -1,10 +1,13 @@
 import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { useAuth } from '../auth/AuthContext'
+import { AuthDialog } from '../auth/AuthDialog'
 import { useCart } from '../cart/CartContext'
 import { CartIcon } from './CartIcon'
 import styles from './Layout.module.css'
 
 export function Layout() {
   const { itemCount } = useCart()
+  const { customer, isDialogOpen, openDialog } = useAuth()
   return (
     <div className={styles.shell}>
       <a className={styles.skip} href="#conteudo">
@@ -20,6 +23,20 @@ export function Layout() {
               Produtos
             </NavLink>
             <NavLink to="/sobre">Sobre</NavLink>
+            {customer ? (
+              <NavLink to="/conta" className={styles.account} aria-label="Minha conta">
+                Conta
+              </NavLink>
+            ) : (
+              <button
+                type="button"
+                className={styles.account}
+                aria-haspopup="dialog"
+                onClick={openDialog}
+              >
+                Entrar
+              </button>
+            )}
             <NavLink
               to="/carrinho"
               className={styles.cart}
@@ -41,6 +58,7 @@ export function Layout() {
           <p>Loja de demonstração. Nenhum pedido é cobrado ou entregue.</p>
         </div>
       </footer>
+      {isDialogOpen && <AuthDialog />}
       {/* Na primeira carga a chave é sempre "default"; o caminho evita herdar a rolagem de outra página. */}
       <ScrollRestoration
         getKey={({ key, pathname }) => (key === 'default' ? pathname : key)}
