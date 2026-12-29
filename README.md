@@ -24,6 +24,7 @@ Depois de alterar dependências, recrie o volume com
 ```sh
 docker compose run --rm dev npm run lint
 docker compose run --rm dev npm run format:check
+docker compose run --rm dev npm test
 docker compose run --rm dev npm run build
 ```
 

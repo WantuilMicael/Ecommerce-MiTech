@@ -4,6 +4,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### `chore/testes-ci`
+
+- Adiciona testes de carrinho, busca, validações e do pedido completo.
+- Adiciona CI no GitHub Actions com lint, formatação, tipos, testes e Docker.
+
 ### `feature/carrinho-pedido`
 
 - Adiciona carrinho salvo no navegador, com total à vista e mensalidade separados.

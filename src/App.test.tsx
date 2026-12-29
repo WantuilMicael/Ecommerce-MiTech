@@ -1,0 +1,84 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { createMemoryRouter } from 'react-router'
+import { RouterProvider } from 'react-router/dom'
+import { expect, it } from 'vitest'
+import { CartProvider } from './cart/CartProvider'
+import { routes } from './routes'
+
+function renderAt(path: string) {
+  const router = createMemoryRouter(routes, { initialEntries: [path] })
+  render(
+    <CartProvider>
+      <RouterProvider router={router} />
+    </CartProvider>,
+  )
+  return { router, user: userEvent.setup() }
+}
+
+const heading = (name: string) => screen.findByRole('heading', { level: 1, name })
+
+it('filtra os produtos pela busca e permite limpar os filtros', async () => {
+  const { user } = renderAt('/')
+  await user.type(screen.getByLabelText('Buscar'), 'geladeira')
+  expect(screen.getByText('Nenhum item corresponde a esses filtros.')).toBeVisible()
+  await user.click(screen.getByRole('button', { name: 'Limpar filtros' }))
+  expect(screen.getAllByRole('article')).toHaveLength(4)
+})
+
+it('mostra página não encontrada para rota ou produto inexistente', async () => {
+  renderAt('/produtos/nao-existe')
+  expect(await heading('Página não encontrada')).toBeVisible()
+})
+
+it('volta ao início ao abrir a confirmação sem pedido', async () => {
+  const { router } = renderAt('/pedido/confirmado')
+  await screen.findByLabelText('Buscar')
+  expect(router.state.location.pathname).toBe('/')
+})
+
+it('aponta os erros e leva o foco ao primeiro campo inválido', async () => {
+  localStorage.setItem('mitech:carrinho', '[{"slug":"notebook-xps-13","quantity":1}]')
+  const { user } = renderAt('/pedido')
+  await user.click(screen.getByRole('button', { name: 'Enviar pedido' }))
+  expect(screen.getByLabelText('Nome completo')).toHaveFocus()
+  expect(screen.getByLabelText('CPF')).toHaveAccessibleDescription(/CPF válido/)
+})
+
+it('compra um produto do início ao fim, sem pedir dados do cartão', async () => {
+  const { router, user } = renderAt('/produtos/notebook-xps-13')
+  await user.click(screen.getByRole('button', { name: 'Adicionar ao carrinho' }))
+  await heading('Carrinho')
+  await user.selectOptions(screen.getByLabelText('Quantidade de Notebook XPS 13'), '2')
+  expect(within(screen.getByLabelText('Resumo')).getByText(/25\.398,00/)).toBeVisible()
+  await user.click(screen.getByRole('link', { name: 'Fazer pedido' }))
+  await heading('Fazer pedido')
+
+  const values = {
+    'Nome completo': 'Cliente Teste',
+    CPF: '52998224725',
+    'E-mail': 'cliente@exemplo.com',
+    Telefone: '22999998888',
+    CEP: '27900555',
+    Rua: 'Rua Teste',
+    Número: '10',
+    Bairro: 'Centro',
+    Cidade: 'Macaé',
+  }
+  for (const [label, value] of Object.entries(values)) {
+    await user.type(screen.getByLabelText(label), value)
+  }
+  await user.selectOptions(screen.getByLabelText('Estado'), 'RJ')
+  await user.click(screen.getByLabelText('Cartão de crédito'))
+  expect(
+    screen.queryByLabelText(/número do cartão|validade|cvv/i),
+  ).not.toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Enviar pedido' }))
+
+  await heading('Pedido enviado')
+  expect(screen.getByText(/MT-\d{6}/)).toBeVisible()
+  expect(screen.getByRole('link', { name: 'Carrinho (0)' })).toBeVisible()
+  const { pathname, search, state } = router.state.location
+  expect(pathname + search).toBe('/pedido/confirmado')
+  expect(JSON.stringify(state)).not.toMatch(/52998224725|529\.982|cliente@/)
+})
