@@ -4,6 +4,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### `chore/docker`
+
+- Adiciona Dockerfile em etapas, com imagem final nginx sem usuário root.
+- Adiciona Docker Compose com os serviços `web` (compilado) e `dev` (atualização automática).
+- Configura rotas da SPA, cache e cabeçalhos de segurança no nginx.
+
 ### `feature/frontend-react`
 
 - Reescreve o site em React, TypeScript e Vite, com novo design responsivo.
