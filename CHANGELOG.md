@@ -4,6 +4,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### `docs/branches-no-github`
+
+- Define que só `main` e `developer` são enviadas ao GitHub.
+
 ### `feature/visual-moderno`
 
 - Refaz cores, títulos, menu, cartões e superfícies do site (decisão 0003).
