@@ -29,7 +29,10 @@ export function Layout() {
           <p>Loja de demonstração. Nenhum pedido é cobrado ou entregue.</p>
         </div>
       </footer>
-      <ScrollRestoration />
+      {/* Na primeira carga a chave é sempre "default"; o caminho evita herdar a rolagem de outra página. */}
+      <ScrollRestoration
+        getKey={({ key, pathname }) => (key === 'default' ? pathname : key)}
+      />
     </div>
   )
 }

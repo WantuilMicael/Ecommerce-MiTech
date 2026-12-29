@@ -9,11 +9,11 @@ Esta é uma loja de demonstração: os dados são fictícios e nenhum pedido é 
 
 Você só precisa do [Docker](https://www.docker.com/). Não é necessário instalar o Node.js.
 
-| Objetivo                                  | Comando                                 | Endereço              |
-| ----------------------------------------- | --------------------------------------- | --------------------- |
-| Site compilado, como em produção          | `docker compose up --build -d web`      | http://localhost:8080 |
-| Desenvolvimento com atualização automática | `docker compose up --build dev`         | http://localhost:5173 |
-| Parar tudo                                | `docker compose --profile dev down`     |                       |
+| Objetivo                                   | Comando                             | Endereço              |
+| ------------------------------------------ | ----------------------------------- | --------------------- |
+| Site compilado, como em produção           | `docker compose up --build -d web`  | http://localhost:8080 |
+| Desenvolvimento com atualização automática | `docker compose up --build dev`     | http://localhost:5173 |
+| Parar tudo                                 | `docker compose --profile dev down` |                       |
 
 Se a porta estiver ocupada, defina `WEB_PORT` ou `DEV_PORT` em um arquivo `.env`.
 Depois de alterar dependências, recrie o volume com

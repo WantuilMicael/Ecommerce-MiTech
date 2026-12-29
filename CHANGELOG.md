@@ -4,6 +4,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### `fix/ajustes-visuais`
+
+- Corrige o cabo da página inicial, que era cortado no meio da tela.
+- Impede que uma página aberta pelo endereço herde a rolagem da anterior.
+- Descreve cada foto dos produtos para leitores de tela.
+
 ### `chore/docker`
 
 - Adiciona Dockerfile em etapas, com imagem final nginx sem usuário root.

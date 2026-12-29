@@ -20,7 +20,7 @@ export function NetworkCable() {
       preserveAspectRatio="xMinYMid slice"
       aria-hidden="true"
     >
-      <g className={styles.wires} fill="none" strokeWidth="13">
+      <g fill="none" strokeWidth="13">
         {wires.map(({ color, striped }, index) => {
           const start = 130 + (index - 3.5) * 7
           const end = 20 + index * 31.4

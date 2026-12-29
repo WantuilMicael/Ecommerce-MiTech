@@ -38,8 +38,14 @@ export const products: Product[] = [
         src: '/imagens/produtos/xps-1.jpg',
         alt: 'Notebook XPS 13 aberto, visto na diagonal',
       },
-      { src: '/imagens/produtos/xps-2.jpg', alt: 'Notebook XPS 13, segunda foto' },
-      { src: '/imagens/produtos/xps-3.jpg', alt: 'Notebook XPS 13, terceira foto' },
+      {
+        src: '/imagens/produtos/xps-2.jpg',
+        alt: 'Notebook XPS 13 aberto em V, visto de lado',
+      },
+      {
+        src: '/imagens/produtos/xps-3.jpg',
+        alt: 'Teclado do Notebook XPS 13 visto de cima',
+      },
     ],
     maxQuantity: 10,
   },
@@ -76,11 +82,11 @@ export const products: Product[] = [
       },
       {
         src: '/imagens/produtos/roteador-2.jpg',
-        alt: 'Roteador Archer AX73, segunda foto',
+        alt: 'Lateral do roteador Archer AX73 com a porta USB',
       },
       {
         src: '/imagens/produtos/roteador-3.jpg',
-        alt: 'Roteador Archer AX73, terceira foto',
+        alt: 'Traseira do roteador Archer AX73 com as portas WAN e LAN',
       },
     ],
     maxQuantity: 10,
@@ -117,11 +123,11 @@ export const products: Product[] = [
       },
       {
         src: '/imagens/produtos/latitude-2.jpg',
-        alt: 'Notebook Latitude 5420, segunda foto',
+        alt: 'Notebook Latitude 5420 aberto, visto na diagonal',
       },
       {
         src: '/imagens/produtos/latitude-3.jpg',
-        alt: 'Notebook Latitude 5420, terceira foto',
+        alt: 'Tela do Notebook Latitude 5420 vista de frente',
       },
     ],
     maxQuantity: 10,
@@ -158,7 +164,7 @@ export const products: Product[] = [
       },
       {
         src: '/imagens/produtos/tecnico-2.jpg',
-        alt: 'Técnico de informática, segunda foto',
+        alt: 'Técnico trabalhando em um rack de rede ao lado de outra pessoa',
       },
     ],
     maxQuantity: 1,
